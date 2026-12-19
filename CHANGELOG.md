@@ -5,6 +5,10 @@ Notable changes to CroissantMiner. Versions follow [semantic versioning](https:/
 ## Unreleased
 
 ### Added
+- `scripts/evaluate_system.py --judge-provider zai`: the same GLM-5 judge on Z.AI's own API (`ZAI_API_KEY`), since
+  OpenRouter no longer routes `z-ai/glm-5` to Z.AI. `scripts/judge_match_check.py` and `docs/judge_zai_plan.md`: the
+  check it must pass first, its pass rule and the costs. The judge now stops at the first failed answer instead of
+  recording "ERROR" and going on.
 - A leaderboard website (https://berkearda.github.io/croissantminer/), built from `leaderboard/leaderboard.csv` by `scripts/build_site.py` and
   published on GitHub Pages whenever the leaderboard changes. It shows each system's score on all 30 fields and
   which fields are hardest. The leaderboard file gains the columns `team`, `date` and `results`; the paper's
